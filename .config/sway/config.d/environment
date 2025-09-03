@@ -1,0 +1,8 @@
+exec_always {
+	setenv QT_QPA_PLATFORMTHEME qt5ct
+	setenv QT_STYLE_OVERRIDE kvantum
+}
+
+exec_always {
+	export GTK_THEME=Dracula:dark
+}

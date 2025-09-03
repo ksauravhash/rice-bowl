@@ -1,0 +1,39 @@
+# ~/.config/mako/config
+
+# Font
+font=Lexend 11
+
+# Colors
+background-color=#282a36dd
+text-color=#f8f8f2ff
+border-color=#bd93f9ff
+
+# Dimensions & spacing
+width=400
+height=150
+margin=15
+padding=12
+border-size=2
+border-radius=10
+
+# Progress bar
+progress-color=over #50fa7bff
+
+# Icons
+default-timeout=6000
+icon-path=/usr/share/icons/Papirus-Dark/16x16:/usr/share/icons/Papirus-Dark/24x24
+
+# Grouping & behavior
+layer=overlay
+anchor=top-right
+max-visible=5
+ignore-timeout=1
+
+
+[urgency=low]
+border-color=#6272a4ff
+
+[urgency=high]
+border-color=#ff5555ff
+text-color=#ff5555ff
+

@@ -1,0 +1,247 @@
+/* =============================================================================
+ *
+ * Waybar configuration
+ *
+ * Configuration reference: https://github.com/Alexays/Waybar/wiki/Configuration
+ *
+ * =========================================================================== */
+
+/* -----------------------------------------------------------------------------
+ * Keyframes
+ * -------------------------------------------------------------------------- */
+
+@define-color highlight #bd93f9; /* Dracula purple */
+@define-color base1 rgba(25, 25, 30, 0.85); /* semi-transparent dark */
+
+@keyframes blink-warning {
+    70% {
+        color: white;
+    }
+
+    to {
+        color: white;
+        background-color: orange;
+    }
+}
+
+@keyframes blink-critical {
+    70% {
+      color: white;
+    }
+
+    to {
+        color: white;
+        background-color: red;
+    }
+}
+
+/* -----------------------------------------------------------------------------
+ * Base styles
+ * -------------------------------------------------------------------------- */
+
+/* Reset all styles */
+* {
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    margin: 2px;
+    padding: 0;
+}
+
+/* The whole bar */
+#waybar {
+  background: @base1;
+  color: #f8f8f2;
+  font-family: "Lexend", "JetBrains Mono", sans-serif;
+  font-size: 13px;
+  /*border-bottom: 2px solid @highlight;*/
+  padding: 4px 8px;
+}
+
+/* Every modules */
+#mode,
+#network,
+#custom-keyboard-layout,
+#idle_inhibitor,
+#cpu,
+#memory,
+#backlight,
+#pulseaudio,
+#battery,
+#clock,
+#tray {
+  padding: 0.5rem 0.8rem;
+  margin: 2px 3px;
+  border-radius: 8px;
+  background-color: rgba(68, 71, 90, 0.6);
+}
+
+#cpu,
+#memory,
+#backlight,
+#pulseaudio,
+#battery,
+#clock,
+#tray {
+  padding: 0.4rem 0.6rem;
+}
+
+
+#network:hover,
+#pulseaudio:hover,
+#battery:hover,
+#clock:hover,
+#custom-power:hover {
+  background-color: rgba(189, 147, 249, 0.15); /* soft purple glow */
+  transition: background 0.2s ease-in-out;
+}
+
+
+#custom-keyboard-layout,
+#idle_inhibitor,
+#tray {
+padding-left: 0.7rem;
+padding-right: 1rem;
+
+}
+
+/* -----------------------------------------------------------------------------
+ * Module styles
+ * -------------------------------------------------------------------------- */
+
+#custom-launcher {
+    margin-left:15px;
+    margin-right:10px;
+}
+
+#workspaces {
+    font-size:13px;
+}
+
+#workspaces button {
+  border-radius: 8px;
+  padding: 3px 8px;
+  margin: 2px;
+  background: transparent;
+  color: #f8f8f2;
+}
+
+#workspaces button:hover {
+  background: rgba(189, 147, 249, 0.2);
+}
+
+#workspaces button.focused {
+  background: #bd93f9;
+  color: #282a36;
+  font-weight: bold;
+  box-shadow: 0 0 4px rgba(189, 147, 249, 0.6);
+}
+
+#workspaces button.urgent {
+  background: #ff5555;
+  color: #f8f8f2;
+}
+
+#mode {
+  background: @highlight;
+  color: #282a36;
+  font-weight: bold;
+}
+
+#window {
+    font-weight: bold;
+}
+
+#network.disconnected {
+    color: orange;
+}
+
+#cpu.warning {
+    color: orange;
+}
+
+#cpu.critical {
+    color: red;
+}
+
+#memory {
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#memory.warning {
+    color: orange;
+ }
+
+#memory.critical {
+    color: red;
+    animation-name: blink-critical;
+    animation-duration: 2s;
+    padding-left:5px;
+    padding-right:5px;
+}
+
+#backlight.icon {
+}
+
+#pulseaudio {
+}
+
+#pulseaudio.muted {
+    color: @highlight;
+}
+
+#battery {
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#battery.warn#battery.warning {
+  background: rgba(255, 184, 108, 0.2); /* orange background */
+  color: #ffb86c;
+  border-radius: 8px;
+}
+
+#battery.critical {
+  background: rgba(255, 85, 85, 0.2); /* red background */
+  color: #ff5555;
+  border-radius: 8px;
+  font-weight: bold;
+}ing {
+  background: rgba(255, 184, 108, 0.2); /* orange background */
+  color: #ffb86c;
+  border-radius: 8px;
+}
+
+#battery.critical {
+  background: rgba(255, 85, 85, 0.2); /* red background */
+  color: #ff5555;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+#battery.warning.discharging {
+    animation-name: blink-warning;
+    animation-duration: 3s;
+}
+
+#battery.critical.discharging {
+    animation-name: blink-critical;
+    animation-duration: 2s;
+}
+
+#battery.charging {
+    background: rgba(80, 250, 123, 0.15); /* soft green while charging */
+    color: #50fa7b;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+#custom-power {
+  margin-left: 15px;
+  margin-right: 15px;
+  font-size: 16px;
+  color: @highlight;
+}
